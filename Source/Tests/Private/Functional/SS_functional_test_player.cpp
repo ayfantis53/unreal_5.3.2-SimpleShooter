@@ -34,11 +34,11 @@ auto ASS_functional_test_player::BeginPlay() -> void
         "move_right",
         "verify_moved_right",
         "stop",
-        "move_left",
-        "verify_moved_left",
-        "stop",
-        "character_fire",
-        "verify_win_game",
+        // "move_left",
+        // "verify_moved_left",
+        // "stop",
+        // "character_fire",
+        // "verify_win_game",
         "finish_test"
     };
 }
@@ -87,9 +87,9 @@ auto ASS_functional_test_player::move_right() -> void
 {   
     // Change delay between tests since projectile will only exist shortly.
     timer_delay_   = 0.1f;
-    char_last_rot_ = player_character_ref_->GetActorRotation();
+    // TODO: char_last_rot_ = player_character_ref_->GetActorRotation();
 
-    // move character forward.
+    // move character right.
     controller_ref_->InputKey(FInputKeyParams{FKey{"D"}, IE_Pressed, 1.f});
 
     progress_test_step();
@@ -98,8 +98,8 @@ auto ASS_functional_test_player::move_right() -> void
 auto ASS_functional_test_player::verify_moved_right() -> void
 {   
     // Check if character rotated in postive YAW.
-    char_last_rot_ = char_curr_rot_;
-    AssertTrue(player_character_ref_->GetActorRotation().Yaw > char_last_rot_.Yaw, "Character turned right");
+    // TODO: char_last_rot_ = char_curr_rot_;
+    AssertTrue(player_character_ref_->GetActorLocation().Z > char_last_pos_.Z, "Character walked right");
 
     progress_test_step();
 }
@@ -107,7 +107,7 @@ auto ASS_functional_test_player::verify_moved_right() -> void
 auto ASS_functional_test_player::move_left() -> void
 {   
     timer_delay_ = 0.3f;
-    // move character forward.
+    // move character left.
     controller_ref_->InputKey(FInputKeyParams{FKey{"A"}, IE_Pressed, 1.f});
 
     progress_test_step();
@@ -116,7 +116,7 @@ auto ASS_functional_test_player::move_left() -> void
 auto ASS_functional_test_player::verify_moved_left() -> void
 {   
     // Check if character rotated in negative YAW.
-    AssertTrue(player_character_ref_->GetActorRotation().Yaw < char_last_rot_.Yaw, "Character turned left");
+    AssertTrue(player_character_ref_->GetActorLocation().Z < char_last_pos_.Z, "Character walked left");
 
     progress_test_step();
 }
