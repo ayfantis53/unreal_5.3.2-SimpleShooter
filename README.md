@@ -82,12 +82,11 @@ Third Person shooter game built in cpp (No Blueprints)
 
 - Dependencies
     1. Unreal Engine Binaries (need a github account)
-        1. Navigate to [Unreal Github](https://github.com/EpicGames/UnrealEngine/tree/5.3.2-release)
-        2. Clone Epic games Engine code:
-            ```bash
-            # Clone.
-            git clone git@github.com:EpicGames/UnrealEngine.git
-            ```
+        > Navigate to [Unreal Github](https://github.com/EpicGames/UnrealEngine/tree/5.3.2-release)
+        ```bash
+        # Clone Epic games Engine code.
+        git clone git@github.com:EpicGames/UnrealEngine.git
+        ```
     1. Set `$UNREAL_PATH` env var:
         ```bash
         # Open bashrc

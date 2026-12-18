@@ -353,8 +353,7 @@ case "$1" in
         run_game
     ;;
     # Command to clean untracked folders in project.
-    # Example: ./run.sh -x         --OR--      ./run.sh -x untracked
-    # Example: ./run.sh -x bin
+    # Example: ./run.sh -x         --OR--      ./run.sh -x bin
     -x|--clean)
         clean_resources "$@"
     ;;

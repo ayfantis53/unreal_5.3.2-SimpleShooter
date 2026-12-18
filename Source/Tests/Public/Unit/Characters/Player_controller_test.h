@@ -9,7 +9,7 @@
 // 2025
 // ============================================================================== //
 #include "Characters/SS_Player_controller.h"
-
+#include "UI/SS_Widget_lose_screen.h"
 /**
  *	Test class suite to assist Unit testing for Player Controller test to access private members of class
  */

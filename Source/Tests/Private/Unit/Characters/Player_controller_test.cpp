@@ -34,6 +34,7 @@ auto spawn_controller_test::RunTest(const FString& Parameters) -> bool
 
     // Destroy Game.
     world->CleanupWorld();
+
     // Finish test.
     return true;
 }
@@ -49,7 +50,7 @@ auto setup_win_test::RunTest(const FString& Parameters) -> bool
     const auto world = UWorld::CreateWorld(EWorldType::Game, false);
     auto controller  = world->SpawnActor<ASS_Player_controller>();
 
-    // TODO: Need to find out how to get GEngine->GameViewport into our UWorld 
+    // TODO: Need to find out how to get GEngine->GameViewport into our UWorld.
 
     //// TEST ////
     
@@ -63,6 +64,7 @@ auto setup_win_test::RunTest(const FString& Parameters) -> bool
 
     // Destroy Game.
     world->CleanupWorld();
+
     // Finish test.
     return true;
 }
@@ -90,6 +92,7 @@ auto setup_lose_test::RunTest(const FString& Parameters) -> bool
 
     // Destroy Game.
     world->CleanupWorld();
+
     // Finish test.
     return true;
 }
@@ -123,6 +126,7 @@ auto setup_game_end_test::RunTest(const FString& Parameters) -> bool
 
     // Destroy Game.
     world->CleanupWorld();
+
     // Finish test.
     return true;
 }
